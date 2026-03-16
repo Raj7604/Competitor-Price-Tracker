@@ -16,6 +16,7 @@ import {
   ResponsiveContainer, Cell
 } from "recharts";
 import { format } from "date-fns";
+import { cn } from "@/lib/utils";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
