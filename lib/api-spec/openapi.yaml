@@ -1,22 +1,28 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Competitor Price Comparison Platform API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: products
+    description: Product operations
+  - name: platforms
+    description: Platform operations
+  - name: prices
+    description: Price data operations
+  - name: dashboard
+    description: Dashboard statistics
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,6 +30,230 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  /products:
+    get:
+      operationId: getProducts
+      tags: [products]
+      summary: Get all products
+      responses:
+        "200":
+          description: List of products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+    post:
+      operationId: createProduct
+      tags: [products]
+      summary: Create a new product
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreateProductRequest"
+      responses:
+        "201":
+          description: Product created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Product"
+
+  /products/search:
+    get:
+      operationId: searchProducts
+      tags: [products]
+      summary: Search products by name
+      parameters:
+        - name: q
+          in: query
+          required: true
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Matching products
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Product"
+
+  /platforms:
+    get:
+      operationId: getPlatforms
+      tags: [platforms]
+      summary: Get all platforms
+      responses:
+        "200":
+          description: List of platforms
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Platform"
+
+  /prices:
+    get:
+      operationId: getPrices
+      tags: [prices]
+      summary: Get price data with optional filters
+      parameters:
+        - name: productId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: platformId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: productName
+          in: query
+          required: false
+          schema:
+            type: string
+      responses:
+        "200":
+          description: Price data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PriceData"
+    post:
+      operationId: createPrice
+      tags: [prices]
+      summary: Add price data
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CreatePriceRequest"
+      responses:
+        "201":
+          description: Price created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PriceData"
+
+  /prices/{id}:
+    put:
+      operationId: updatePrice
+      tags: [prices]
+      summary: Update price data
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UpdatePriceRequest"
+      responses:
+        "200":
+          description: Price updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PriceData"
+
+  /prices/history:
+    get:
+      operationId: getPriceHistory
+      tags: [prices]
+      summary: Get price history for a product
+      parameters:
+        - name: productId
+          in: query
+          required: true
+          schema:
+            type: integer
+        - name: platformId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Price history
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PriceHistory"
+
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [dashboard]
+      summary: Get dashboard statistics
+      responses:
+        "200":
+          description: Dashboard stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /prices/insights:
+    get:
+      operationId: getPricingInsights
+      tags: [prices]
+      summary: Get pricing insights for a product
+      parameters:
+        - name: productId
+          in: query
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Pricing insights
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/PricingInsights"
+
+  /prices/export:
+    get:
+      operationId: exportPricesCsv
+      tags: [prices]
+      summary: Export prices as CSV
+      parameters:
+        - name: productId
+          in: query
+          required: false
+          schema:
+            type: integer
+        - name: platformId
+          in: query
+          required: false
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: CSV file
+          content:
+            text/csv:
+              schema:
+                type: string
+
 components:
   schemas:
     HealthStatus:
@@ -34,3 +264,161 @@ components:
       required:
         - status
 
+    Product:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        category:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+      required:
+        - id
+        - name
+        - createdAt
+
+    CreateProductRequest:
+      type: object
+      properties:
+        name:
+          type: string
+        category:
+          type: string
+      required:
+        - name
+
+    Platform:
+      type: object
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        logoUrl:
+          type: string
+      required:
+        - id
+        - name
+
+    PriceData:
+      type: object
+      properties:
+        id:
+          type: integer
+        productId:
+          type: integer
+        productName:
+          type: string
+        platformId:
+          type: integer
+        platformName:
+          type: string
+        price:
+          type: number
+        date:
+          type: string
+          format: date-time
+      required:
+        - id
+        - productId
+        - productName
+        - platformId
+        - platformName
+        - price
+        - date
+
+    CreatePriceRequest:
+      type: object
+      properties:
+        productId:
+          type: integer
+        platformId:
+          type: integer
+        price:
+          type: number
+        date:
+          type: string
+      required:
+        - productId
+        - platformId
+        - price
+
+    UpdatePriceRequest:
+      type: object
+      properties:
+        price:
+          type: number
+        date:
+          type: string
+      required:
+        - price
+
+    PriceHistory:
+      type: object
+      properties:
+        id:
+          type: integer
+        productId:
+          type: integer
+        platformId:
+          type: integer
+        platformName:
+          type: string
+        price:
+          type: number
+        date:
+          type: string
+          format: date-time
+      required:
+        - id
+        - productId
+        - platformId
+        - platformName
+        - price
+        - date
+
+    DashboardStats:
+      type: object
+      properties:
+        totalProducts:
+          type: integer
+        cheapestPlatform:
+          type: string
+        averagePrice:
+          type: number
+        recentPrices:
+          type: array
+          items:
+            $ref: "#/components/schemas/PriceData"
+      required:
+        - totalProducts
+        - cheapestPlatform
+        - averagePrice
+        - recentPrices
+
+    PricingInsights:
+      type: object
+      properties:
+        cheapestPlatform:
+          type: string
+        cheapestPrice:
+          type: number
+        mostExpensivePlatform:
+          type: string
+        mostExpensivePrice:
+          type: number
+        averagePrice:
+          type: number
+        priceDifference:
+          type: number
+      required:
+        - cheapestPlatform
+        - cheapestPrice
+        - mostExpensivePlatform
+        - mostExpensivePrice
+        - averagePrice
+        - priceDifference

@@ -1,0 +1,20 @@
+packages:
+  "recharts": "Powerful, responsive charting library for the comparison bar and line charts"
+  "date-fns": "Date formatting for price history tables and charts"
+  "clsx": "Utility for constructing className strings conditionally"
+  "tailwind-merge": "Utility to merge tailwind classes without style conflicts"
+  "@radix-ui/react-dialog": "Accessible dialog primitive for admin modals"
+  "@radix-ui/react-slot": "Primitive for UI component composition"
+  "lucide-react": "Beautiful consistent icons for the dashboard"
+
+images:
+  - path: "artifacts/price-compare/public/images/logo.png"
+    description: "A minimal, modern geometric logo mark for an analytics platform called 'Competitor Price Compare', using deep indigo and vibrant teal colors on a transparent background."
+    aspect_ratio: "1:1"
+  - path: "artifacts/price-compare/public/images/dashboard-bg.png"
+    description: "A subtle, abstract background pattern featuring soft gradient meshes in cool grays and very pale blues, suitable for a professional dashboard backdrop."
+    aspect_ratio: "16:9"
+
+notes:
+  - We assume shadcn/ui components are available in `src/components/ui/` as per the provided directory structure. We will use standard HTML/Tailwind fallbacks where complex interactive components (like Dialogs) are needed if the UI components are incomplete, but will try to use the UI components where possible.
+  - Orval generated React Query hooks are imported from `@workspace/api-client-react` per workspace conventions.

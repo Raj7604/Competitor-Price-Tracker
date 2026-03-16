@@ -1,0 +1,145 @@
+Build a complete web application called **"Competitor Price Comparison Platform"**.
+
+Goal:
+The platform will compare product prices across multiple e-commerce platforms and generate insights about pricing trends, cheapest platforms, and price differences.
+
+Tech Stack:
+
+* Frontend: HTML, CSS, JavaScript
+* Backend: Python (Flask)
+* Database: SQLite
+* Charts: Chart.js
+
+Main Features:
+
+1. Product Search
+   Users should be able to enter a product name (example: Milk, Rice, iPhone, Bread etc.).
+   The system will show price comparison across multiple platforms.
+
+2. Competitor Platforms
+   Include the following platforms in the comparison system:
+
+* Blinkit
+* Zepto
+* Instamart
+* BigBasket
+* Amazon
+
+3. Database Structure
+   Create tables for:
+
+* products
+* platforms
+* price_data
+* price_history
+
+Each product should have prices stored for different platforms.
+
+4. Price Comparison Table
+   Display results in a table format with columns:
+
+Platform | Product | Price | Date
+
+Highlight the **lowest price automatically** using color styling.
+
+5. Price Comparison Bar Chart
+   Use **Chart.js** to create a bar chart showing price comparison across platforms for the selected product.
+
+Example:
+X-axis: Platforms
+Y-axis: Price
+
+6. Price History Tracking
+   Store historical price records for products.
+   Show a **line chart** that displays how product prices changed over time.
+
+7. Platform Filter
+   Add a filter dropdown that allows users to view prices from selected platforms only.
+
+Example:
+
+* All Platforms
+* Blinkit
+* Zepto
+* Instamart
+* BigBasket
+* Amazon
+
+8. Export Comparison Report
+   Add a button **"Export CSV Report"**.
+   When clicked, it should download a CSV file containing:
+
+Product Name
+Platform
+Price
+Date
+
+9. Admin Panel
+   Create a simple admin dashboard where the admin can:
+
+* Add new products
+* Add price data for each platform
+* Update existing price
+* View stored product data
+
+Admin panel should have forms to enter:
+Product Name
+Platform
+Price
+Date
+
+10. Pricing Insights Section
+    Automatically calculate and display:
+
+* Cheapest platform
+* Most expensive platform
+* Average product price
+* Price difference between highest and lowest price
+
+11. Dashboard Page
+    Create a dashboard that shows:
+
+* Total products tracked
+* Cheapest platform overall
+* Average price of products
+* Recently updated prices
+
+12. UI Design
+    Create a clean modern interface using CSS.
+    Use cards for insights and tables for comparison data.
+
+13. Folder Structure
+
+/project
+/templates
+index.html
+dashboard.html
+admin.html
+
+/static
+style.css
+script.js
+
+/app.py
+/database.db
+
+14. Sample Data
+    Insert sample data for products like:
+
+Milk
+Rice
+Bread
+Eggs
+
+Add example price data for all platforms.
+
+15. Code Quality
+
+* Add comments explaining major parts of the code.
+* Make the code beginner-friendly and easy to understand.
+
+16. Run Instructions
+    Provide clear instructions on how to install dependencies and run the project locally.
+
+Goal of the project:
+This project should simulate a **business analytics tool that compares competitor pricing strategies and helps identify the cheapest platform and pricing trends.**
